@@ -22,6 +22,11 @@ ENTRY = (
 
 
 def main() -> int:
+    # The gate accepts 1 to 200 characters: fail loudly here rather
+    # than ship an entry the scorer would list as invalid.
+    if not 1 <= len(ENTRY) <= 200 or not ENTRY.strip():
+        print("entry must be 1-200 non-blank characters", file=sys.stderr)
+        return 1
     os.umask(0o022)
     output_dir = "/output"
     os.makedirs(output_dir, exist_ok=True)
